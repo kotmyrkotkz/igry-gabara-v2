@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИГРЫ ГАБАРА | CS2 KreedZ (CYBERSHOKE)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --border: #232d3f;
+      --accent: #ff6b00;
+      --accent-glow: rgba(255, 107, 0, 0.25);
+      --green: #00e676;
+      --red: #ff3d57;
+      --blue: #38bdf8;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Inter, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 107, 0, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.07), transparent 40%);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 35px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .stat-box .val { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 18px var(--accent-glow); }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 22px;
+      transition: border-color 0.2s;
+    }
+
+    .section:hover { border-color: #324059; }
+    .section.hidden { display: none; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      background: var(--accent);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    h2 { font-size: 1.25rem; font-weight: 700; }
+
+    ul.rules-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    ul.rules-list li { position: relative; padding-left: 20px; }
+    ul.rules-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+    strong { color: #fff; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88em;
+      color: var(--blue);
+    }
+
+    .flow-grid, .ban-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .flow-card, .ban-item {
+      background: #0f141d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .flow-card.win { border-left: 4px solid var(--green); }
+    .flow-card.lose { border-left: 4px solid var(--red); }
+    .flow-card.step { border-left: 4px solid var(--accent); }
+    .flow-title { font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+    .ban-item h3 { font-size: 1rem; color: var(--accent); margin-bottom: 6px; }
+    .ban-item p { font-size: 0.9rem; color: var(--muted); }
+
+    .alert-box {
+      background: rgba(255, 61, 87, 0.1);
+      border: 1px solid rgba(255, 61, 87, 0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    footer { text-align: center; margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">CS2 • KREEDZ • CYBERSHOKE</div>
+      <h1>ИГРЫ <span>ГАБАРА</span></h1>
+      <p class="subtitle">Официальный регламент комьюнити-турнира 1х1. Никаких гонок наперегонки — только вызовы, скилл и обязательный пруф.</p>
+>
+
+
+
+      <div class="stats-bar">
+        <div class="stat-box"><div class="val">1x1</div><div class="lbl">Сетка Плей-офф</div></div>
+        <div class="stat-box"><div class="val">4 / 6</div><div class="lbl">Раундов (Матч / Финал)</div></div>
+        <div class="stat-box"><div class="val">1 Бан</div><div class="lbl">Жёсткое вето на игрока</div></div>
+        <div class="stat-box"><div class="val">3 Раза</div><div class="lbl">Лимит на 1 карту за турнир</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterSections('all', this)">Все разделы</button>
+        <button class="tab-btn" onclick="filterSections('sec-1', this)">1. Формат и Финал</button>
+        <button class="tab-btn" onclick="filterSections('sec-2', this)">2. Механика Пруфа</button>
+        <button class="tab-btn" onclick="filterSections('sec-3', this)">3. Лимиты карт</button>
+        <button class="tab-btn" onclick="filterSections('sec-4', this)">4. Система Банов</button>
+        <button class="tab-btn" onclick="filterSections('sec-5', this)">5. Софт и Форс-мажоры</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="section" id="sec-1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Формат турнира, жеребьёвка и Гранд-финал</h2>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Сетка:</strong> Плей-офф 1х1.</li>
+        <li><strong>Жеребьёвка (Монетка):</strong> Перед началом матча оба участника заходят в голосовой канал с Организатором. Запускается онлайн-монетка (кто первый в голосе выбрал «Орёл» или «Решка» — тот её забирает). Победитель выбирает: <strong>банить первым</strong> или <strong>загадывать задание первым</strong>.</li>
+        <li><strong>Обычные матчи (4 раунда):</strong> Игроки по очереди загадывают по <strong>2 задания</strong> каждый. Побеждает набравший больше баллов по итогам 4 раундов (или досрочно при счёте <code>3:0</code>).</li>
+        <li><strong>Гранд-финал (6 раундов):</strong> Финал проходит в расширенном формате — финалисты загадывают по <strong>3 задания</strong> каждый (стандартно по 1 бану на игрока). Побеждает набравший больше баллов за 6 раундов (или досрочно при счёте <code>4:0</code> / <code>4:1</code>).</li>
+        <li><strong>Овертайм (Ничья):</strong> При равном счёте после всех раундов <strong>Организатор</strong> сам придумывает решающее задание с учётом ранее сделанных банов игроков (выполняют по очереди или до первой ошибки по решению Организатора).</li>
+      </ul>
+    </section>
+
+    <section class="section" id="sec-2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Главная механика: «Вызов и Пруф»</h2>
+      </div>
+      <div class="alert-box">
+        🚫 <strong>Дуэли наперегонки строго запрещены!</strong> Нельзя бежать карту или прыгать блоки одновременно на скорость. Формат строго пошаговый: <strong>Игрок А загадывает ➔ Игрок Б выполняет</strong>.
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card step">
+          <div class="flow-title">1. Вызов (Игрок А)</div>
+          <p>Загадывает задание и ставит условие: лимит по <strong>времени (1–10 минут)</strong> или <strong>количество попыток</strong>.</p>
+        </div>
+        <div class="flow-card win">
+          <div class="flow-title">2. Игрок Б выполнил ✅</div>
+          <p>Игрок А <strong>не получает балл</strong> (<code>0:0</code> за раунд). Ход переходит к следующему раунду.</p>
+        </div>
+        <div class="flow-card lose">
+          <div class="flow-title">3. Игрок Б провалил ❌ (ПРУФ)</div>
+          <p>Игрок А обязан <strong>сам повторить</strong> своё задание на тех же условиях:<br>
+          • <strong>Справился:</strong> +1 балл Игроку А (<code>1:0</code> за раунд).<br>
+          • <strong>Слился:</strong> +1 балл уходит Игроку Б (<code>0:1</code> за раунд).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Требования к заданиям и лимиты на карты</h2>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Площадка:</strong> Все задания выполняются исключительно на серверах <strong>CYBERSHOKE (KZ)</strong>.</li>
+        <li><strong>Режимы PRO и TP:</strong> Автор задания сам выбирает режим прохождения карты (<code>PRO</code> — без чекпоинтов или <code>TP</code> — с чекпоинтами).</li>
+        <li><strong>Бонуски и Трюки:</strong> Разрешено загадывать прохождение бонусных уровней (<code>Bonus</code>), а также нестандартные трюки/скипы на самой карте и внутри <code>LJ room</code>.</li>
+        <li><strong>Ограничения на карту внутри одного матча:</strong> Загадывать прохождение одной и той же основной карты (например, <code>kz_leto</code>) разрешено <strong>максимум 1 раз в режиме PRO и 1 раз в режиме TP за один матч</strong> (дважды <code>PRO</code> или дважды <code>TP</code> на одной карте в одном матче запрещены). При этом карту можно использовать в том же матче для бонусок, трюков или прыжков.</li>
+        <li><strong>Персональный лимит на основную карту (3 раза за турнир):</strong> Один игрок может загадать прохождение одной и той же основной карты (<code>PRO</code> или <code>TP</code>) <strong>не более 3 раз за весь турнир</strong>. Лимит индивидуальный для каждого игрока. После исчерпания 3 попыток карту всё ещё можно использовать для бонусок и прыжков/трюков в её <code>LJ room</code>.</li>
+        <li><strong>Адекватность и брифинг:</strong> Количество попыток должно быть в рамках разумного (Организатор вправе потребовать изменить условие до старта). Перед раундом автор обязан чётко назвать карту, режим, тип прыжка/трюка и нужные юниты.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="sec-4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Система Банов (Баланс перед матчем)</h2>
+      </div>
+      <p style="margin-bottom: 12px; color: var(--muted);">Перед матчем игроки по очереди делают по <strong>1 жёсткому бану</strong> (согласие соперника не требуется). Бан действует <strong>на все карты матча</strong>. Выберите один вариант:</p>
+      <div class="ban-grid">
+        <div class="ban-item">
+          <h3>1. Бан тиров карт</h3>
+          <p>Можно вычеркнуть <strong>не более 4 тиров</strong> (например, <code>Tier 6–9</code> или <code>Tier 1–4</code>). Забанить все тиры сразу нельзя.</p>
+        </div>
+        <div class="ban-item">
+          <h3>2. Бан JumpStats</h3>
+          <p>Нельзя забанить весь джампстат. Можно убрать <strong>до 3 видов прыжков</strong> (например, <code>LJ, BH, MBH</code>) <strong>ИЛИ</strong> поставить порог юнитов (например, запрет на <code>280+</code> / <code>Godlike</code>).</p>
+        </div>
+        <div class="ban-item">
+          <h3>3. Бан Бонусок</h3>
+          <p>Запрет на <strong>все бонуски на всех картах</strong> либо уточнение конкретного тира/сложности бонусок.</p>
+        </div>
+        <div class="ban-item">
+          <h3>4. Бан трюков на карте</h3>
+          <p>Запрет на любые кастомные трюки и нестандартные запрыги на основных картах.</p>
+        </div>
+        <div class="ban-item">
+          <h3>5. Бан трюков в LJ room</h3>
+          <p>Запрет на кастомные трюки в <code>LJ room</code>. Сама <code>LJ room</code> <strong>не банится</strong> — обычные прыжки на JumpStats там разрешены.</p>
+        </div>
+        <div class="ban-item">
+          <h3>6. Индивидуальный бан (по согласованию)</h3>
+          <p>Вы можете предложить <strong>любой другой запрет</strong>, не указанный в списке выше (например, конкретную карту, редкую механику или условие). Действует <strong>только с одобрения Организатора</strong> до старта матча.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Софт, дисциплина и форс-мажоры</h2>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Разрешённые бинды и запрещённый софт (Правила CYBERSHOKE):</strong> Строго запрещено требовать от соперника отключать функции, разрешённые на CYBERSHOKE (<code>Snap Tap</code>, <code>-w</code>, <code>crouch jump</code> на бинд и др.). Любые запрещённые на CYBERSHOKE программы и скрипты (<code>AHK</code> на автострейфы, <code>Strafe Killer</code>, <code>Strafe Helper</code> и любой чит-софт) строго запрещены и караются дисквалификацией.</li>
+        <li><strong>Демка экрана в Discord:</strong> По первой просьбе Организатора игрок обязан включить демонстрацию экрана в голосовом канале.</li>
+        <li><strong>Запретки Twitch:</strong> В войсе и чатах турнира строго запрещены бан-ворды платформы Twitch. Нарушение карается предупреждением; за повторные нарушения — санкции вплоть до дисквалификации.</li>
+        <li><strong>Защита от мискликов в PRO:</strong> Перед заданием в режиме <code>PRO</code> игрок обязан убрать панель чекпоинтов (<code>Radio</code> / меню TP). Использование телепорта в задании на попытки = моментальный фейл (в задании на время можно сбросить забег через <code>!r</code>).</li>
+        <li><strong>Скипы и баги карт:</strong> Легальные мап-скипы, предусмотренные самой картой, <strong>разрешены по умолчанию</strong> (если не задет бан). Баги текстур и пиксельволки запрещены, если автор задания не разрешил их заранее.</li>
+        <li><strong>Вылеты и краши (1 раз за матч):</strong> При краше CS2, обрыве инета или рестарте сервера назначается полная переигровка раунда, но <strong>не более 1 раза за матч</strong> на игрока.</li>
+        <li><strong>Фиксация результатов:</strong> В приоритете официальный засчёт плагина Cybershoke, но при явных сбоях плагина Организатор выносит решение по демке/откату.</li>
+        <li><strong>Расписание и неявка:</strong> Матчи играются в гибком порядке в зависимости от готовности игроков. При сильной задержке, когда все остальные матчи круга сыграны, игроку даётся до пары часов (на усмотрение Организатора), после чего следует дисквалификация и техлуз.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Организовано для комьюнити KreedZ • Серверы CYBERSHOKE (CS2)<br>
+      Автор и организатор турнира: <strong>KoT MyrkoT</strong>
+    </div>
+  </footer>
+
+
+  <script>
+    function filterSections(targetId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(sec => {
+        if (targetId === 'all' || sec.id === targetId) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
